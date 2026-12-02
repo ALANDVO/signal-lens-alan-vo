@@ -1,7 +1,7 @@
 """API endpoints for SignalLens workflows."""
 import json
 from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status, WebSocket
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, desc
 from app.models.database import (
@@ -380,3 +380,19 @@ async def create_multi_gpu_partition(
         total_batches=schedule["total_batches"],
         schedule_efficiency_pct=schedule["schedule_efficiency_pct"],
     )
+
+# --- Workflow 5: Live Hardware Telemetry Stream ---
+@router.websocket("/telemetry/stream")
+async def telemetry_stream(websocket: WebSocket):
+    """Stream live VRAM usage, PCIe RX/TX throughput, and GPU compute utilization."""
+    await websocket.accept()
+    try:
+        service = HardwareTelemetryService()
+        async for data in service.stream_telemetry():
+            await websocket.send_json(data)
+    except WebSocketDisconnect:
+        pass
+    except Exception:
+        pass
+    finally:
+        await websocket.close()
