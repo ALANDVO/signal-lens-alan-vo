@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "multi-gpu-heterogeneous-mesh",
+  "current_feature": "real-time-hardware-telemetry",
   "features": [
     {
       "id": "layer-pipelined-memory-profiler",
@@ -88,10 +88,17 @@
     {
       "id": "real-time-hardware-telemetry",
       "title": "Live NVML & ROCm SMI Hardware Telemetry Stream",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Stream live VRAM usage, PCIe RX/TX throughput, and GPU compute utilization via WebSocket",
         "Compare theoretical AirLLM layer transfer speeds against observed real-world disk-to-VRAM transfers"
+      ],
+      "implementation": [
+        "backend/app/api/routes.py (WebSocket endpoint /api/telemetry/stream)",
+        "backend/app/services/telemetry_engine.py (HardwareTelemetryService)"
+      ],
+      "tests": [
+        "backend/tests/test_telemetry.py"
       ]
     }
   ]

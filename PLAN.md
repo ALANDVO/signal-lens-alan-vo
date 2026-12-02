@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-multi-gpu-heterogeneous-mesh
+real-time-hardware-telemetry
 
 ## Roadmap
 
@@ -56,11 +56,15 @@ Tests: `backend/tests/test_multi_gpu_mesh.py`, `backend/tests/test_api.py`
 
 ### real-time-hardware-telemetry — Live NVML & ROCm SMI Hardware Telemetry Stream
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Stream live VRAM usage, PCIe RX/TX throughput, and GPU compute utilization via WebSocket
 - Compare theoretical AirLLM layer transfer speeds against observed real-world disk-to-VRAM transfers
+
+Implementation: `backend/app/api/routes.py (WebSocket endpoint /api/telemetry/stream)`, `backend/app/services/telemetry_engine.py (HardwareTelemetryService)`
+
+Tests: `backend/tests/test_telemetry.py`
 
 ---
 
