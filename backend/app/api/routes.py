@@ -32,6 +32,7 @@ from app.services.scheduler_engine import SchedulerEngine
 from app.services.diagnostic_engine import DiagnosticEngine
 from app.services.llm_advisory import LLMAdvisoryService
 from app.services.multi_gpu_mesh import generate_partitioning_schedule
+from app.services.telemetry_engine import HardwareTelemetryService
 from app.models.schemas import (
     ProfileRequest,
     ProfileResult,
