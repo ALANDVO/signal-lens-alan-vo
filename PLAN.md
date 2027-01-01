@@ -56,7 +56,7 @@ Tests: `backend/tests/test_multi_gpu_mesh.py`, `backend/tests/test_api.py`
 
 ### real-time-hardware-telemetry — Live NVML & ROCm SMI Hardware Telemetry Stream
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Stream live VRAM usage, PCIe RX/TX throughput, and GPU compute utilization via WebSocket
